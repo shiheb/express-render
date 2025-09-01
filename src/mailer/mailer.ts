@@ -39,7 +39,11 @@ export abstract class Mailer {
       auth: {
         user: process.env.MAIL_USER,
         pass: process.env.MAIL_PASSWORD
-      }
+      },
+      logger: true,
+      debug: true,
+      secure: false,
+      requireTLS: true
     })
   }
 }

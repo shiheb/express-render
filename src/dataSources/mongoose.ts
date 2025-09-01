@@ -1,20 +1,25 @@
-import { connect, connection } from 'mongoose'
+import mongooseDefault from 'mongoose'
 import winston from 'winston'
+
+const { connect, connection, disconnect } = mongooseDefault
 
 export const mongoose = {
   run: async () => {
     try {
-      return await connect(process.env.MONGODB_URI)
+      await connect(process.env.MONGODB_URI!)
+      winston.info('✅ MongoDB connected successfully')
     } catch (error) {
-      winston.error(error)
+      winston.error('❌ MongoDB connection failed:', error)
+      process.exit(1) // optional: exit app if DB connection fails
     }
   },
 
   stop: async () => {
     try {
-      return await connection.destroy()
+      await disconnect()
+      winston.info('🛑 MongoDB disconnected')
     } catch (error) {
-      winston.error(error)
+      winston.error('❌ MongoDB disconnection error:', error)
     }
   }
 }

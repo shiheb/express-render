@@ -42,7 +42,11 @@ class Redis {
 
   public static getInstance(): Redis {
     if (!Redis.instance) {
-      Redis.instance = new Redis(process.env.REDIS_URI)
+      const uri = process.env.REDIS_URI
+      if (!uri) {
+        throw new Error('REDIS_URI is not defined in environment variables')
+      }
+      Redis.instance = new Redis(uri)
     }
 
     return Redis.instance

@@ -13,7 +13,8 @@ export declare global {
       MONGODB_URI: string
       REDIS_URI: string
       REDIS_TOKEN_EXPIRATION: number
-      JWT_SECRET: string
+      JWT_PRIVATE_KEY: string
+      JWT_PUBLIC_KEY: string
       JWT_EXPIRATION: string
       MAIL_HOST: string
       MAIL_PORT: number

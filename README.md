@@ -252,3 +252,125 @@ If you're looking for an easy-to-use tool to test your email SMTP functionality,
 ## License
 
 This project is an open-source with an [MIT License](https://github.com/watscho/express-mongodb-rest-api-boilerplate/blob/master/LICENSE)
+
+frontend next ==> vercel
+backend node express ==> render
+database mongodb ==> Mongo Atlas
+
+#### Using middleware in the right order: body parsing → CORS → i18next → auth → router → 404.
+// 1. Security headers
+app.use(helmetMiddleware); // Sets various HTTP headers for security
+
+// 2. HTTPS redirection (if not handled at proxy level)
+app.use(httpsMiddleware); // Optional, depending on deployment
+
+// 3. CORS
+app.use(corsMiddleware); // Allows cross-origin requests
+
+// 4. Body parsers
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// 5. Cookie parsing
+app.use(cookieParserMiddleware);
+
+// 6. i18next or other request-localization tools
+app.use(i18nextMiddleware); // Reads language from headers, cookies, etc.
+
+// 7. Authentication middleware
+app.use(authMiddleware); // Decodes session/JWT/etc., attaches user to request
+
+// 8. Main application router
+app.use('/api', apiRouter); // All your actual routes
+
+// 9. 404 handler (no route matched)
+app.use((req, res, next) => {
+  res.status(404).json({ message: 'Not Found' });
+});
+
+#### app.use(helmet())
+
+helmet() adds security headers.
+
+cookieParser() parses cookies from incoming requests.
+
+Clickjacking (X-Frame-Options)
+
+MIME sniffing (X-Content-Type-Options)
+
+XSS (X-XSS-Protection)
+
+Strict Transport Security (HSTS)
+
+Content Security Policy (CSP) — customize as needed!
+
+#### Use HTTPS in production
+
+OWASP stresses serving authentication over HTTPS only.
+
+Make sure your production environment enforces HTTPS.
+
+Use HSTS header (Helmet sets it by default).
+
+#### Input validation & sanitization
+
+Validate and sanitize all user inputs on signup/login.
+
+Use libraries like joi, zod, or express-validator.
+
+Prevent injection attacks and malformed data.
+
+
+Rate Limiting	Apply rate limiting on auth/signup routes
+Input Validation	Validate/sanitize all user inputs with libs like Joi, Zod
+CSRF	Use csurf or JWT in Authorization headers
+
+
+2. Token Rotation and Expiration Check
+Checking if a token is expired via Redis (which is good). You could rotate the token on each request to prevent replay attacks:
+
+
+# Generate 2048-bit RSA private key
+openssl genrsa -out private.pem 2048
+
+# Extract the public key
+openssl rsa -in private.pem -pubout -out public.pem
+
+
+Incoming request
+  ↓
+authGuard (check if allowed)
+  ↓
+authValidation (validate input)
+  ↓
+authController (process logic)
+  ↓
+Response
+
+
+These are custom middleware and controller modules used in your Express routes:
+
+authController → Contains the business logic (e.g., sign in/out/up).
+
+authGuard → Middleware to protect routes based on auth state (e.g., isGuest, isAuth).
+
+authValidation → Middleware to validate request data before reaching the controller.
+
+
+
+Endpoint: POST /auth/sign-up
+Endpoint: GET /user/verification/{accessToken}   accessToken from received email
+
+
+(Optional) Re‑send the verification email
+Endpoint: POST /user/verification/request
+Auth: Authorization: Bearer <JWT from sign-up or sign-in>
+
+
+Endpoint: POST /auth/sign-in
+
+Endpoint: GET /me
+Auth: Authorization: Bearer <JWT>
+
+Endpoint: GET /user/update
+Auth: Authorization: Bearer <JWT>

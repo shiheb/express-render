@@ -1,5 +1,5 @@
 import { ClientSession, ObjectId } from 'mongoose'
-
+import winston from 'winston'
 import { User } from '@/models'
 
 export const userService = {
@@ -151,7 +151,9 @@ export const userService = {
       if (!user.verifications) {
         user.verifications = []
       }
+
       user.verifications.push(verificationId)
+
       await user.save({ session })
     }
   }

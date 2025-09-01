@@ -5,6 +5,7 @@ import { jwtVerify } from '@/utils/jwt'
 import { userService } from '@/services'
 import { redis } from '@/dataSources'
 
+
 export const authMiddleware = async (
   req: Request,
   _: Response,
@@ -12,8 +13,12 @@ export const authMiddleware = async (
 ): Promise<void> => {
   try {
     Object.assign(req, { context: {} })
+    /*     const { accessToken } = getAccessTokenFromHeaders(req.headers) */
+    const tokenFromHeader = getAccessTokenFromHeaders(req.headers).accessToken
+    const tokenFromCookie = req.cookies?.accessToken
+    const accessToken = tokenFromHeader || tokenFromCookie
 
-    const { accessToken } = getAccessTokenFromHeaders(req.headers)
+
     if (!accessToken) return next()
 
     const { id } = jwtVerify({ accessToken })
@@ -35,7 +40,7 @@ export const authMiddleware = async (
     })
 
     return next()
-  } catch (error) {
+  } catch {
     return next()
   }
 }

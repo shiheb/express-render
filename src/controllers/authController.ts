@@ -37,6 +37,7 @@ export const authController = {
       const user = await userService.getByEmail(email)
 
       const comparePassword = user?.comparePassword(password)
+
       if (!user || !comparePassword) {
         return res.status(StatusCodes.NOT_FOUND).json({
           message: ReasonPhrases.NOT_FOUND,
@@ -77,6 +78,7 @@ export const authController = {
       }
 
       session.startTransaction()
+
       const hashedPassword = await createHash(password)
 
       const user = await userService.create(
@@ -123,6 +125,7 @@ export const authController = {
       })
 
       await session.commitTransaction()
+
       session.endSession()
 
       return res.status(StatusCodes.OK).json({
@@ -159,7 +162,7 @@ export const authController = {
         message: ReasonPhrases.OK,
         status: StatusCodes.OK
       })
-    } catch (error) {
+    } catch {
       return res.status(StatusCodes.BAD_REQUEST).json({
         message: ReasonPhrases.BAD_REQUEST,
         status: StatusCodes.BAD_REQUEST

@@ -1,5 +1,5 @@
 import { Schema, model } from 'mongoose'
-
+import mongooseToSwagger from 'mongoose-to-swagger'
 import { IResetPassword } from '@/contracts/user'
 
 const schema = new Schema<IResetPassword>(
@@ -15,3 +15,5 @@ const schema = new Schema<IResetPassword>(
 )
 
 export const ResetPassword = model<IResetPassword>('ResetPassword', schema)
+
+export const swaggerResetPasswordSchema = mongooseToSwagger(ResetPassword)

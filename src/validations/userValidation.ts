@@ -69,12 +69,12 @@ export const userValidation = {
         })
       }
 
-      const trimemdFirstName = validator.trim(req.body.firstName)
-      const trimemdLastName = validator.trim(req.body.lastName)
+      const trimmedFirstName = validator.trim(req.body.firstName)
+      const trimmedLastName = validator.trim(req.body.lastName)
 
       if (
-        !validator.isLength(trimemdFirstName, { min: 2, max: 48 }) ||
-        !validator.isLength(trimemdLastName, { min: 2, max: 48 })
+        !validator.isLength(trimmedFirstName, { min: 2, max: 48 }) ||
+        !validator.isLength(trimmedLastName, { min: 2, max: 48 })
       ) {
         return res.status(StatusCodes.BAD_REQUEST).json({
           message: ReasonPhrases.BAD_REQUEST,
@@ -83,8 +83,8 @@ export const userValidation = {
       }
 
       Object.assign(req.body, {
-        firstName: trimemdFirstName,
-        lastName: trimemdLastName
+        firstName: trimmedFirstName,
+        lastName: trimmedLastName
       })
 
       return next()

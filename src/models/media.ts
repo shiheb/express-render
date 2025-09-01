@@ -1,5 +1,5 @@
 import { Schema, model } from 'mongoose'
-
+import mongooseToSwagger from 'mongoose-to-swagger'
 import { IMedia, MediaModel } from '@/contracts/media'
 
 const schema = new Schema<IMedia, MediaModel>(
@@ -22,3 +22,5 @@ const schema = new Schema<IMedia, MediaModel>(
 )
 
 export const Media = model<IMedia, MediaModel>('Media', schema)
+
+export const swaggerMediaSchema = mongooseToSwagger(Media)

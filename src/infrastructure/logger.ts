@@ -1,4 +1,6 @@
-import { configure, format, transports } from 'winston'
+import winston from 'winston'
+
+const { configure, format, transports } = winston
 
 configure({
   format: format.combine(

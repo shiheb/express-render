@@ -28,7 +28,7 @@ export const uploadSingleImageMiddleware = (
 
       return next()
     })
-  } catch (error) {
+  } catch {
     return res.status(StatusCodes.BAD_REQUEST).json({
       message: ReasonPhrases.BAD_REQUEST,
       status: StatusCodes.BAD_REQUEST

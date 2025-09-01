@@ -3,7 +3,7 @@ import { compareSync } from 'bcrypt'
 
 import { IUser, IUserMethods, UserModel } from '@/contracts/user'
 
-const schema = new Schema<IUser, UserModel, IUserMethods>(
+export const schema = new Schema<IUser, UserModel, IUserMethods>(
   {
     email: String,
     password: String,

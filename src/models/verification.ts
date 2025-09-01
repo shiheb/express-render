@@ -1,5 +1,5 @@
 import { Schema, model } from 'mongoose'
-
+import mongooseToSwagger from 'mongoose-to-swagger'
 import { IVerification } from '@/contracts/user'
 
 const schema = new Schema<IVerification>(
@@ -16,3 +16,5 @@ const schema = new Schema<IVerification>(
 )
 
 export const Verification = model<IVerification>('Verification', schema)
+
+export const swaggerVerificationSchema = mongooseToSwagger(Verification)
