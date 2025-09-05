@@ -5,7 +5,6 @@ import { jwtVerify } from '@/utils/jwt'
 import { userService } from '@/services'
 import { redis } from '@/dataSources'
 
-
 export const authMiddleware = async (
   req: Request,
   _: Response,
@@ -17,7 +16,6 @@ export const authMiddleware = async (
     const tokenFromHeader = getAccessTokenFromHeaders(req.headers).accessToken
     const tokenFromCookie = req.cookies?.accessToken
     const accessToken = tokenFromHeader || tokenFromCookie
-
 
     if (!accessToken) return next()
 
