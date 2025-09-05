@@ -12,7 +12,6 @@ export class UserMail extends Mailer {
           subject: 'Sign Up'
         }
       })
-      winston.info('email sign-up ok:')
     } catch (error) {
       winston.error('email sign-up error:', error)
     }
@@ -61,7 +60,6 @@ export class UserMail extends Mailer {
           accessToken
         }
       })
-      winston.info('email verification ok:')
     } catch (error) {
       winston.error('email verification error:', error)
     }

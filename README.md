@@ -258,6 +258,7 @@ backend node express ==> render
 database mongodb ==> Mongo Atlas
 
 #### Using middleware in the right order: body parsing → CORS → i18next → auth → router → 404.
+
 // 1. Security headers
 app.use(helmetMiddleware); // Sets various HTTP headers for security
 
@@ -285,7 +286,7 @@ app.use('/api', apiRouter); // All your actual routes
 
 // 9. 404 handler (no route matched)
 app.use((req, res, next) => {
-  res.status(404).json({ message: 'Not Found' });
+res.status(404).json({ message: 'Not Found' });
 });
 
 #### app.use(helmet())
@@ -320,33 +321,30 @@ Use libraries like joi, zod, or express-validator.
 
 Prevent injection attacks and malformed data.
 
-
-Rate Limiting	Apply rate limiting on auth/signup routes
-Input Validation	Validate/sanitize all user inputs with libs like Joi, Zod
-CSRF	Use csurf or JWT in Authorization headers
-
+Rate Limiting Apply rate limiting on auth/signup routes
+Input Validation Validate/sanitize all user inputs with libs like Joi, Zod
+CSRF Use csurf or JWT in Authorization headers
 
 2. Token Rotation and Expiration Check
-Checking if a token is expired via Redis (which is good). You could rotate the token on each request to prevent replay attacks:
-
+   Checking if a token is expired via Redis (which is good). You could rotate the token on each request to prevent replay attacks:
 
 # Generate 2048-bit RSA private key
+
 openssl genrsa -out private.pem 2048
 
 # Extract the public key
+
 openssl rsa -in private.pem -pubout -out public.pem
 
-
 Incoming request
-  ↓
+↓
 authGuard (check if allowed)
-  ↓
+↓
 authValidation (validate input)
-  ↓
+↓
 authController (process logic)
-  ↓
+↓
 Response
-
 
 These are custom middleware and controller modules used in your Express routes:
 
@@ -356,16 +354,15 @@ authGuard → Middleware to protect routes based on auth state (e.g., isGuest, i
 
 authValidation → Middleware to validate request data before reaching the controller.
 
-
-
 Endpoint: POST /auth/sign-up
-Endpoint: GET /user/verification/{accessToken}   accessToken from received email
-
+add to users with objectID in verifications atrribute
+add to verifications with that ObjectID
+http://localhost:3000/verification/70160b9383675d7b617f397f5357ed4a7d39e6b710efe4aeb893800c5254211f91a86e1bead540811827a1ce2ba804c0
+Endpoint: GET /user/verification/{accessToken} accessToken from received email
 
 (Optional) Re‑send the verification email
 Endpoint: POST /user/verification/request
 Auth: Authorization: Bearer <JWT from sign-up or sign-in>
-
 
 Endpoint: POST /auth/sign-in
 

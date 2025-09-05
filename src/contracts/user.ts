@@ -22,7 +22,6 @@ export interface IUser {
   verified: boolean
   verifications?: ObjectId[]
   resetPasswords?: ObjectId[]
-
 }
 
 export interface IUserMethods {

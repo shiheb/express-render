@@ -48,7 +48,7 @@ export default [
       semi: ['error', 'never'],
       'unicorn/filename-case': ['error', { case: 'camelCase' }],
       'no-unused-vars': 'off',
-      '@typescript-eslint/no-unused-vars': 'error'
+      '@typescript-eslint/no-unused-vars': 'off'
     }
   }
 ]

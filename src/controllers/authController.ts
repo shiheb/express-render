@@ -67,13 +67,53 @@ export const authController = {
     res: Response
   ) => {
     const session = await startSession()
-    try {
-      const isUserExist = await userService.isExistByEmail(email)
 
-      if (isUserExist) {
-        return res.status(StatusCodes.CONFLICT).json({
-          message: ReasonPhrases.CONFLICT,
-          status: StatusCodes.CONFLICT
+    try {
+      const existingUser = await userService.getByEmail(email)
+
+      if (existingUser) {
+        if (existingUser.verified) {
+          return res.status(StatusCodes.CONFLICT).json({
+            message: 'Email already registered and verified',
+            status: StatusCodes.CONFLICT
+          })
+        }
+
+        session.startTransaction()
+
+        await verificationService.deleteManyByUserId(existingUser.id, session)
+        const cryptoString = createCryptoString()
+        const dateFromNow = createDateAddDaysFromNow(ExpiresInDays.Verification)
+
+        const verification = await verificationService.create(
+          {
+            userId: existingUser.id,
+            email,
+            accessToken: cryptoString,
+            expiresIn: dateFromNow
+          },
+          session
+        )
+        await userService.addVerificationToUser(
+          {
+            userId: existingUser.id,
+            verificationId: verification.id
+          },
+          session
+        )
+
+        const userMail = new UserMail()
+        userMail.verification({
+          email: existingUser.email,
+          accessToken: cryptoString
+        })
+
+        await session.commitTransaction()
+        session.endSession()
+
+        return res.status(StatusCodes.OK).json({
+          message: 'Verification email resent',
+          status: StatusCodes.OK
         })
       }
 
@@ -84,13 +124,13 @@ export const authController = {
       const user = await userService.create(
         {
           email,
-          password: hashedPassword
+          password: hashedPassword,
+          verified: false
         },
         session
       )
 
       const cryptoString = createCryptoString()
-
       const dateFromNow = createDateAddDaysFromNow(ExpiresInDays.Verification)
 
       const verification = await verificationService.create(
@@ -114,7 +154,6 @@ export const authController = {
       const { accessToken } = jwtSign(user.id)
 
       const userMail = new UserMail()
-
       userMail.signUp({
         email: user.email
       })
@@ -125,7 +164,6 @@ export const authController = {
       })
 
       await session.commitTransaction()
-
       session.endSession()
 
       return res.status(StatusCodes.OK).json({
@@ -147,7 +185,6 @@ export const authController = {
       })
     }
   },
-
   signOut: async (
     { context: { user, accessToken } }: IContextRequest<IUserRequest>,
     res: Response

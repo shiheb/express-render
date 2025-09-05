@@ -1,7 +1,10 @@
+import { IUser } from '../contracts/user'
+
 export declare global {
   namespace Express {
     interface Request {
       context: Context
+      user?: IUser
     }
   }
 

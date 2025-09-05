@@ -70,7 +70,6 @@ export const authValidation = {
           status: StatusCodes.BAD_REQUEST
         })
       }
-
       let normalizedEmail =
         req.body.email && validator.normalizeEmail(req.body.email)
       if (normalizedEmail) {
